@@ -1,0 +1,271 @@
+/* Estilo Netflix inspired */
+:root {
+  /* Paleta de cores base para o layout inteiro (modo escuro padrão) */
+  --bg: radial-gradient(circle at 20% 20%, rgba(229,9,20,.25) 0%, transparent 35%),
+         linear-gradient(180deg, #141414 0%, #0f0f0f 100%);
+  --card-bg: rgba(33, 33, 33, 0.45);
+  --text: #ffffff;
+  --text-muted: #e5e5e5;
+  --accent: #e50914;
+  --shadow: rgba(0,0,0,.45);
+}
+
+.light-theme {
+  --bg: radial-gradient(circle at 20% 20%, rgba(229,9,20,.14) 0%, transparent 45%),
+         linear-gradient(180deg, #f8f8f8 0%, #e5e5e5 100%);
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --text: #271f1f;
+  --text-muted: #555;
+  --accent: #e50914;
+  --shadow: rgba(0,0,0,.2);
+}
+
+* {
+  /* Garante que o preenchimento e borda sejam considerados no tamanho do elemento */
+  box-sizing: border-box;
+}
+
+html, body {
+  /* Força altura mínima para ocupar toda a tela */
+  min-height: 100%;
+  /* Remover margens/paddings padrão do browser */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* Fundo e cor respondem ao tema */
+  background: var(--bg);
+  color: var(--text);
+  /* Fonte do estilo Netflix */
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  /* Altura de linha para legibilidade */
+  line-height: 1.4;
+  /* Melhor renderização de texto */
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  /* Ocupa toda a altura visível */
+  min-height: 100vh;
+  /* Espaçamento fluido ao redor do conteúdo principal */
+  padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 3rem) clamp(3rem, 8vw, 6rem);
+  /* Layout em coluna centrado */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+h1 {
+  /* Espaçamento abaixo do título */
+  margin: 0 0 1.4rem;
+  /* Cor do título */
+  color: var(--text);
+  /* Tamanho responsivo do texto */
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
+  /* Peso forte para destaque */
+  font-weight: 700;
+  /* Sombra para efeito dramático */
+  text-shadow: 0 2px 12px rgba(0,0,0,.55);
+}
+
+.theme-toggle {
+  border: 0px solid rgba(255, 255, 255, 0.874);
+  background: rgb(255, 255, 255);
+  color: var(--text);
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.light-theme .theme-toggle {
+  background: rgba(0, 0, 0, 0.881);
+  border-color: rgba(0, 0, 0, 0.523);
+  color: #1b1b1b;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  background: rgba(142, 142, 142, 0.932);
+}
+
+.light-theme .theme-toggle:hover,
+.light-theme .theme-toggle:focus-visible {
+  background: rgba(83, 83, 83, 0.9);
+}
+
+.profiles {
+  /* Usa flexbox para os perfis */
+  display: flex;
+  /* Quebra linhas quando necessário */
+  flex-wrap: wrap;
+  /* Centraliza o conteúdo */
+  justify-content: center;
+  /* Espaço entre os perfis */
+  gap: clamp(1rem, 2vw, 2rem);
+  /* Limita largura para não esticar demais */
+  max-width: 860px;
+  /* Remove padding padrão */
+  padding: 0;
+  /* Centraliza o bloco */
+  margin: 0 auto;
+}
+
+.profiles > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.profiles > ul > li {
+  margin: 0;
+  padding: 0;
+}
+
+.profile {
+  /* Link de perfil como bloco clicável */
+  display: block;
+  /* Largura responsiva */
+  width: min(150px, 24vw);
+  /* Largura máxima fixa */
+  max-width: 170px;
+  /* Remover sublinhado */
+  text-decoration: none;
+  /* Herdar cor do texto para manter visual */
+  color: inherit;
+  /* Animação suave no hover */
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.profile figure {
+  /* Remove margens padrão da figura */
+  margin: 0;
+  /* Borda invisível padrão */
+  border: 2.5px solid transparent;
+  /* Cantos arredondados gerais */
+  border-radius: 15px;
+  /* Evita transbordamento do conteúdo */
+  overflow: hidden;
+  /* Fundo translúcido tema-aware */
+  background: var(--card-bg);
+  /* Sombra para destaque do card */
+  box-shadow: 0 10px 30px var(--shadow);
+  /* Transição do efeito hover no card */
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.profile img {
+  /* Imagem ocupa largura total do card */
+  width: 100%;
+  /* Altura adaptável */
+  height: auto;
+  /* Tirar espaços em linhas */
+  display: block;
+  /* Mantém proporção 1:1 */
+  aspect-ratio: 3/4;
+  /* Cobre a área sem distorcer */
+  object-fit: cover;
+  /* Cantos superiores arredondados */
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  /* Nenhuma escala inicial */
+  transform: scale(1);
+  /* Transição suave de zoom */
+  transition: transform .2s ease;
+}
+
+.profile figcaption {
+  /* Espaço entre imagem e legenda */
+  margin-top: 0.1rem;
+  /* Ocupa linha inteira */
+  display: block;
+  /* Fundo escuro semi-transparente */
+  background: rgba(0, 0, 0, 0);
+  /* Cantos inferiores arredondados */
+  border-radius: 0 0 10px 10px;
+  /* Cor do texto */
+  color: var(--text);
+  /* Tamanho do texto do nome/do perfil */
+  font-size: 0.95rem;
+  /* Importância visual do texto */
+  font-weight: 700;
+  /* Sombra leve para separar do fundo */
+  box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  /* Cor do card de texto igual ao card de imagem */
+  background: var(--card-bg);
+}
+
+.profile:hover,
+.profile:focus-visible {
+  /* Levanta card no hover/focus */
+  transform: translateY(-4px) scale(1.03);
+  /* Remove contorno padrão */
+  outline: none;
+}
+
+.profile:hover figure,
+.profile:focus-visible figure {
+  /* Destaca borda no hover */
+  border-color: rgba(232, 33, 43, 0.9);
+  /* Sombra mais intensa no hover */
+  box-shadow: 0 14px 40px rgba(0,0,0,.65);
+}
+
+.profile:hover img,
+.profile:focus-visible img {
+  /* Zoom leve na imagem no hover */
+  transform: scale(1.03);
+}
+
+.profile:hover figcaption,
+.profile:focus-visible figcaption {
+  /* Cor de texto no hover para reforçar ação */
+  color: #e23e46;
+}
+
+@media (max-width: 520px) {
+  main {
+    /* Ajusta padding em telas pequenas */
+    padding: 2rem 1rem 3rem;
+  }
+
+  .profiles {
+    /* Espaçamento reduzido em mobile */
+    gap: 1rem;
+  }
+
+  .profile {
+    /* Largura adaptada para mobile */
+    width: min(140px, 42vw);
+  }
+
+  h1 {
+    /* Fonte menor em telas pequenas */
+    font-size: clamp(1.5rem, 6vw, 2.2rem);
+  }
+}
+
+.visually-hidden {
+  /* Regras de acessibilidade para esconder visualmente */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
